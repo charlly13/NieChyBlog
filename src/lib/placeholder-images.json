@@ -3,7 +3,7 @@
     {
       "id": "profile-picture",
       "description": "A professional headshot of a young woman.",
-      "imageUrl": "/passport size (3).jpg",
+      "imageUrl": "/profile.jpg",
       "imageHint": "professional woman"
     },
     {
@@ -27,13 +27,13 @@
     {
       "id": "project-ci-cd-pipeline",
       "description": "Visualization of a CI/CD pipeline.",
-      "imageUrl": "https://images.unsplash.com/photo-1635145613344-3e59b1e8afd0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXZvcHMlMjBwaXBlbGluZXxlbnwwfHx8fDE3NjQ0MTg4MzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1635145613344-3e59b1e8afd0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXZvcHMlMjBwaXBlbGluZXxlbnwwfHx8fDE3NjQ0MTg4MzN8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "devops pipeline"
     },
     {
       "id": "blog-intro-security",
       "description": "Abstract image representing IT security concepts.",
-      "imageUrl": "https://images.unsplash.com/photo-1667453466805-75bbf36e8707?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkaWdpdGFsJTIwc2VjdXJpdHl8ZW58MHx8fHwxNzY0Mzg1NzQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1667453466805-75bbf36e8707?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkaWdpdGFsJTIwc2VjdXJpdHl8ZW58MHx8fHwxNzY0Mzg1NzQwfDA&ixlib  -rb-4.1.0&q=80&w=1080",
       "imageHint": "digital security"
     },
     {
@@ -51,7 +51,7 @@
     {
       "id": "blog-cloud-virtualization",
       "description": "Server racks in a data center.",
-      "imageUrl": "https://images.unsplash.com/photo-1584169417032-d34e8d805e8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkYXRhJTIwY2VudGVyfGVufDB8fHx8MTc2NDQyMzE4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1584169417032-d34e8d805e8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkYXRhJTIwY2VudGVyfGVufDB8fHx8MTc2NDQyMzE4OXww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "data center"
     },
     {
@@ -63,7 +63,7 @@
     {
       "id": "blog-command-injection",
       "description": "A command line interface with code.",
-      "imageUrl": "https://images.unsplash.com/photo-1753998943413-8cba1b923c0e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y29kZSUyMHRlcm1pbmFsfGVufDB8fHx8MTc2NDQyMzE4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1753998943413-8cba1b923c0e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y29kZSUyMHRlcm1pbmFsfGVufDB8fHx8MTc2NDQyMzE4OHww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "code terminal"
     },
     {
@@ -81,13 +81,13 @@
     {
       "id": "blog-path-traversal",
       "description": "A diagram of a file system directory tree.",
-      "imageUrl": "https://images.unsplash.com/photo-1741958193874-6ef299f6b053?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaWxlJTIwc3lzdGVtfGVufDB8fHx8MTc2NDQyMzE4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1741958193874-6ef299f6b053?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaWxlJTIwc3lzdGVtfGVufDB8fHx8MTc2NDQyMzE4OHww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "file system"
     },
     {
       "id": "blog-burp-suite",
       "description": "The user interface of a web proxy tool.",
-      "imageUrl": "https://images.unsplash.com/photo-1730130054404-c2bd8e7038c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c29mdHdhcmUlMjB1aXxlbnwwfHx8fDE3NjQ0MjMxODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1730130054404-c2bd8e7038c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c29mdHdhcmUlMjB1aXxlbnwwfHx8fDE3NjQ0MjMxODl8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "software ui"
     }
   ]
