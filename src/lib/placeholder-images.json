@@ -2,8 +2,8 @@
   "placeholderImages": [
     {
       "id": "profile-picture",
-      "description": "A professional headshot of Nicole Charlly A. Matanguihan.",
-      "imageUrl": "https://images.unsplash.com/photo-1573496358961-3c82861ab8f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjB3b21hbnxlbnwwfHx8fDE3NjQ0MjQ3NjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A professional headshot of a young woman.",
+      "imageUrl": "https://images.unsplash.com/photo-1613145997970-db84a7975f02?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyMHx8eW91bmclMjBhc2lhbiUyMHdvbWFufGVufDB8fHx8MTc2NDYwOTQ3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "professional woman"
     },
     {
@@ -75,7 +75,7 @@
     {
       "id": "blog-xss",
       "description": "Code snippet showing a cross-site scripting example.",
-      "imageUrl": "https://images.unsplash.com/photo-1633185075416-c9ef98858411?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxqYXZhc2NyaXB0JTIwY29kZXxlbnwwfHx8fDE3NjQzNTM2Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1633185075416-c9ef98858411?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxqYXZhc2NyaXB0JTIwY29kZXxlbnwwfHx8fDE3NjQzNTM2Mjh8MA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "javascript code"
     },
     {
