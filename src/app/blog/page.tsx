@@ -1,13 +1,24 @@
+// src/app/blog/page.tsx
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { blogs } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import BlogDate from "@/components/blog-date";
 
+const allCategories = ["All", ...Array.from(new Set(blogs.map(blog => blog.category)))];
+
 export default function BlogPage() {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
   const sortedBlogs = blogs.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  const filteredBlogs = selectedCategory === "All"
+    ? sortedBlogs
+    : sortedBlogs.filter(blog => blog.category === selectedCategory);
 
   return (
     <div className="container mx-auto max-w-6xl px-4 py-16">
@@ -20,8 +31,20 @@ export default function BlogPage() {
         </p>
       </div>
 
+      <div className="flex justify-center flex-wrap gap-2 mb-8">
+        {allCategories.map(category => (
+          <Button
+            key={category}
+            variant={selectedCategory === category ? "default" : "outline"}
+            onClick={() => setSelectedCategory(category)}
+          >
+            {category}
+          </Button>
+        ))}
+      </div>
+
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {sortedBlogs.map((blog) => {
+        {filteredBlogs.map((blog) => {
           const blogImage = PlaceHolderImages.find(p => p.id === blog.imageId);
           return (
             <Link key={blog.slug} href={`/blog/${blog.slug}`} className="group">

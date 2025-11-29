@@ -15,7 +15,7 @@ export default function ProjectsPage() {
           My Projects
         </h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-          A collection of my work, from cloud infrastructure to web security tools. Please note that the live demos and source code are not yet linked.
+          A collection of my work, from cloud infrastructure to web security tools.
         </p>
       </div>
 
@@ -49,14 +49,14 @@ export default function ProjectsPage() {
                   </div>
                   <div className="mt-6 flex gap-4">
                     {project.liveLink && (
-                      <Button asChild disabled>
+                      <Button asChild>
                         <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
                           <ExternalLink className="mr-2 h-4 w-4" /> Live Demo
                         </a>
                       </Button>
                     )}
                     {project.repoLink && (
-                      <Button variant="outline" asChild disabled>
+                      <Button variant="outline" asChild>
                         <a href={project.repoLink} target="_blank" rel="noopener noreferrer">
                           <Github className="mr-2 h-4 w-4" /> Source Code
                         </a>
