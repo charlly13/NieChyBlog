@@ -44,13 +44,13 @@ export default function Home() {
       </section>
 
       <section id="skills" className="mt-20 md:mt-28">
-        <h2 className="text-center text-3xl font-bold md:text-4xl">My Skills</h2>
+        <h2 className="text-center text-3xl font-bold md:text-4xl">Technical Skills & Competencies</h2>
         <p className="text-center mt-2 text-muted-foreground">A selection of my technical abilities and certifications.</p>
         <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
           <Card>
             <CardHeader className="flex-row items-center gap-4">
               <Cloud className="h-8 w-8 text-primary" />
-              <CardTitle>Cloud & DevOps</CardTitle>
+              <CardTitle>Cloud & Virtualization</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
               {skills.cloud.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
@@ -59,7 +59,7 @@ export default function Home() {
           <Card>
             <CardHeader className="flex-row items-center gap-4">
               <Code className="h-8 w-8 text-primary" />
-              <CardTitle>Programming</CardTitle>
+              <CardTitle>Languages & Tools</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
               {skills.programming.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
@@ -68,7 +68,7 @@ export default function Home() {
           <Card>
             <CardHeader className="flex-row items-center gap-4">
               <ShieldCheck className="h-8 w-8 text-primary" />
-              <CardTitle>Security</CardTitle>
+              <CardTitle>Core Security & Analysis</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
               {skills.security.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
