@@ -10,7 +10,6 @@ export const skills: SkillSet = {
     "Virtualization",
     "Cloud Security Architecture",
     "Shared Responsibility Model",
-    "AWS Certified Cloud Practitioner"
   ],
   programming: [
     "Java",
