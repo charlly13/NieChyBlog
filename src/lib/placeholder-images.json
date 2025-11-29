@@ -1,3 +1,94 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "profile-picture",
+      "description": "A professional headshot of Nicole Charlly A. Matanguihan.",
+      "imageUrl": "https://images.unsplash.com/photo-1573496527892-904f897eb744?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cHJvZmVzc2lvbmFsJTIwd29tYW58ZW58MHx8fHwxNzY0MzI5MzY5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional woman"
+    },
+    {
+      "id": "project-cloud-dashboard",
+      "description": "Dashboard showing cloud metrics.",
+      "imageUrl": "https://images.unsplash.com/photo-1635183607544-bf69187cc310?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkYXNoYm9hcmQlMjB1aXxlbnwwfHx8fDE3NjQ0MjMxODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dashboard ui"
+    },
+    {
+      "id": "project-security-scanner",
+      "description": "A web application security scanner interface.",
+      "imageUrl": "https://images.unsplash.com/photo-1620825937374-87fc7d6bddc2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjeWJlciUyMHNlY3VyaXR5fGVufDB8fHx8MTc2NDM1MzI2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cyber security"
+    },
+    {
+      "id": "project-portfolio-site",
+      "description": "The portfolio website itself.",
+      "imageUrl": "https://images.unsplash.com/photo-1559028012-481c04fa702d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3ZWIlMjBkZXNpZ258ZW58MHx8fHwxNzY0MzI5NDQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "web design"
+    },
+    {
+      "id": "project-ci-cd-pipeline",
+      "description": "Visualization of a CI/CD pipeline.",
+      "imageUrl": "https://images.unsplash.com/photo-1635145613344-3e59b1e8afd0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXZvcHMlMjBwaXBlbGluZXxlbnwwfHx8fDE3NjQ0MTg4MzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "devops pipeline"
+    },
+    {
+      "id": "blog-intro-security",
+      "description": "Abstract image representing IT security concepts.",
+      "imageUrl": "https://images.unsplash.com/photo-1667453466805-75bbf36e8707?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkaWdpdGFsJTIwc2VjdXJpdHl8ZW58MHx8fHwxNzY0Mzg1NzQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital security"
+    },
+    {
+      "id": "blog-career-opportunities",
+      "description": "People working in a modern tech office.",
+      "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0ZWNoJTIwb2ZmaWNlfGVufDB8fHx8MTc2NDQwNjc1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tech office"
+    },
+    {
+      "id": "blog-encryption",
+      "description": "Digital data streams with padlocks.",
+      "imageUrl": "https://images.unsplash.com/photo-1696013910376-c56f76dd8178?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxlbmNyeXB0aW9uJTIwZGF0YXxlbnwwfHx8fDE3NjQ0MjMxODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "encryption data"
+    },
+    {
+      "id": "blog-cloud-virtualization",
+      "description": "Server racks in a data center.",
+      "imageUrl": "https://images.unsplash.com/photo-1584169417032-d34e8d805e8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkYXRhJTIwY2VudGVyfGVufDB8fHx8MTc2NDQyMzE4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data center"
+    },
+    {
+      "id": "blog-web-app-security",
+      "description": "A browser window with a security shield overlay.",
+      "imageUrl": "https://images.unsplash.com/photo-1641765170634-4240fede7a17?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d2ViJTIwc2VjdXJpdHl8ZW58MHx8fHwxNzY0NDIzMTg5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "web security"
+    },
+    {
+      "id": "blog-command-injection",
+      "description": "A command line interface with code.",
+      "imageUrl": "https://images.unsplash.com/photo-1753998943413-8cba1b923c0e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y29kZSUyMHRlcm1pbmFsfGVufDB8fHx8MTc2NDQyMzE4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "code terminal"
+    },
+    {
+      "id": "blog-sql-injection",
+      "description": "A database icon with a warning symbol.",
+      "imageUrl": "https://images.unsplash.com/photo-1621646912321-c97a233701d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXRhYmFzZSUyMGVycm9yfGVufDB8fHx8MTc2NDQyMzE4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "database error"
+    },
+    {
+      "id": "blog-xss",
+      "description": "Code snippet showing a cross-site scripting example.",
+      "imageUrl": "https://images.unsplash.com/photo-1633185075416-c9ef98858411?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxqYXZhc2NyaXB0JTIwY29kZXxlbnwwfHx8fDE3NjQzNTM2Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "javascript code"
+    },
+    {
+      "id": "blog-path-traversal",
+      "description": "A diagram of a file system directory tree.",
+      "imageUrl": "https://images.unsplash.com/photo-1741958193874-6ef299f6b053?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaWxlJTIwc3lzdGVtfGVufDB8fHx8MTc2NDQyMzE4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "file system"
+    },
+    {
+      "id": "blog-burp-suite",
+      "description": "The user interface of a web proxy tool.",
+      "imageUrl": "https://images.unsplash.com/photo-1730130054404-c2bd8e7038c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c29mdHdhcmUlMjB1aXxlbnwwfHx8fDE3NjQ0MjMxODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "software ui"
+    }
+  ]
 }
