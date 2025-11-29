@@ -1,9 +1,10 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Cloud, Code, ShieldCheck } from "lucide-react";
+import { ArrowRight, Cloud, Code, ShieldCheck, Cog, Network, Handshake } from "lucide-react";
 import { projects, skills } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -46,7 +47,7 @@ export default function Home() {
       <section id="skills" className="mt-20 md:mt-28">
         <h2 className="text-center text-3xl font-bold md:text-4xl">Technical Skills & Competencies</h2>
         <p className="text-center mt-2 text-muted-foreground">A selection of my technical abilities and certifications.</p>
-        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           <Card>
             <CardHeader className="flex-row items-center gap-4">
               <Cloud className="h-8 w-8 text-primary" />
@@ -65,15 +66,48 @@ export default function Home() {
               {skills.programming.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
             </CardContent>
           </Card>
+           <Card>
+            <CardHeader className="flex-row items-center gap-4">
+              <Cog className="h-8 w-8 text-primary" />
+              <CardTitle>Software Development</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-2">
+              {skills.development.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
+            </CardContent>
+          </Card>
           <Card>
             <CardHeader className="flex-row items-center gap-4">
-              <ShieldCheck className="h-8 w-8 text-primary" />
+              <Network className="h-8 w-8 text-primary" />
               <CardTitle>Core Security & Analysis</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
               {skills.security.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
             </CardContent>
           </Card>
+          <Card>
+            <CardHeader className="flex-row items-center gap-4">
+              <ShieldCheck className="h-8 w-8 text-primary" />
+              <CardTitle>Web App & Pen Testing</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-2">
+              {skills.pentesting.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <section id="soft-skills" className="mt-20 md:mt-28">
+        <h2 className="text-center text-3xl font-bold md:text-4xl">Professional & Soft Skills</h2>
+         <div className="mt-8 grid grid-cols-1 gap-8">
+            <Card>
+                <CardHeader className="flex-row items-center gap-4">
+                <Handshake className="h-8 w-8 text-primary" />
+                <CardTitle>Key Attributes</CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-wrap gap-2">
+                {skills.soft.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
+                </CardContent>
+            </Card>
         </div>
       </section>
 

@@ -1,3 +1,4 @@
+
 export interface Project {
   id: string;
   title: string;
@@ -12,7 +13,10 @@ export interface Project {
 export interface SkillSet {
   cloud: string[];
   programming: string[];
+  development: string[];
   security: string[];
+  pentesting: string[];
+  soft: string[];
 }
 
 export interface Blog {
