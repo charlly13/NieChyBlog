@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Download, Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function AboutPage() {
@@ -34,12 +34,6 @@ export default function AboutPage() {
             I am particularly fascinated by the intersection of cloud computing and cybersecurity. I believe that a secure cloud infrastructure is the backbone of modern innovation, and I am dedicated to mastering the skills needed to protect it. My coursework and personal projects are focused on gaining hands-on experience with leading cloud platforms and security tools.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Button asChild size="lg">
-              <a href="/resume.pdf" download>
-                <Download className="mr-2 h-5 w-5" />
-                Download Resume
-              </a>
-            </Button>
             <div className="flex items-center gap-2">
                 <Button variant="outline" size="icon" asChild>
                     <a href="https://github.com" target="_blank" rel="noopener noreferrer">
