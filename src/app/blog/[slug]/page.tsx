@@ -1,9 +1,11 @@
+// This is a server component by default
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { blogs } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import BlogSuggestions from "@/components/blog-suggestions";
 import { Badge } from "@/components/ui/badge";
+import BlogDate from "@/components/blog-date";
 
 export async function generateStaticParams() {
   return blogs.map((post) => ({
@@ -28,13 +30,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </h1>
         <div className="mt-4 text-muted-foreground">
           <span>By {post.author} on </span>
-          <time dateTime={post.date}>
-            {new Date(post.date).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
-          </time>
+          <BlogDate dateString={post.date} />
         </div>
       </header>
 

@@ -4,6 +4,7 @@ import { blogs } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import BlogDate from "@/components/blog-date";
 
 export default function BlogPage() {
   const sortedBlogs = blogs.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -40,7 +41,7 @@ export default function BlogPage() {
                 <CardHeader>
                   <CardTitle className="group-hover:text-primary transition-colors">{blog.title}</CardTitle>
                   <CardDescription>
-                    <time dateTime={blog.date}>{new Date(blog.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+                    <BlogDate dateString={blog.date} />
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex-grow">
