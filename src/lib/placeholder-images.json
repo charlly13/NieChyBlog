@@ -27,13 +27,13 @@
     {
       "id": "project-ci-cd-pipeline",
       "description": "Visualization of a CI/CD pipeline.",
-      "imageUrl": "https://images.unsplash.com/photo-1635145613344-3e59b1e8afd0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXZvcHMlMjBwaXBlbGluZXxlbnwwfHx8fDE3NjQ0MTg4MzN8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1635145613344-3e59b1e8afd0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXZvcHMlMjBwaXBlbGluZXxlbnwwfHx8fDE3NjQ0MTg4MzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "devops pipeline"
     },
     {
       "id": "blog-intro-security",
       "description": "Abstract image representing IT security concepts.",
-      "imageUrl": "https://images.unsplash.com/photo-1667453466805-75bbf36e8707?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkaWdpdGFsJTIwc2VjdXJpdHl8ZW58MHx8fHwxNzY0Mzg1NzQwfDA&ixlib  -rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1667453466805-75bbf36e8707?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkaWdpdGFsJTIwc2VjdXJpdHl8ZW58MHx8fHwxNzY0Mzg1NzQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "digital security"
     },
     {
@@ -51,7 +51,7 @@
     {
       "id": "blog-cloud-virtualization",
       "description": "Server racks in a data center.",
-      "imageUrl": "https://images.unsplash.com/photo-1584169417032-d34e8d805e8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkYXRhJTIwY2VudGVyfGVufDB8fHx8MTc2NDQyMzE4OXww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1584169417032-d34e8d805e8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkYXRhJTIwY2VudGVyfGVufDB8fHx8MTc2NDQyMzE4OXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "data center"
     },
     {
@@ -63,19 +63,19 @@
     {
       "id": "blog-command-injection",
       "description": "A command line interface with code.",
-      "imageUrl": "https://images.unsplash.com/photo-1753998943413-8cba1b923c0e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y29kZSUyMHRlcm1pbmFsfGVufDB8fHx8MTc2NDQyMzE4OHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1753998943413-8cba1b923c0e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y29kZSUyMHRlcm1pbmFsfGVufDB8fHx8MTc2NDQyMzE4OHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "code terminal"
     },
     {
       "id": "blog-sql-injection",
       "description": "A database icon with a warning symbol.",
-      "imageUrl": "https://images.unsplash.com/photo-1621646912321-c97a233701d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXRhYmFzZSUyMGVycm9yfGVufDB8fHx8MTc2NDQyMzE4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1621646912321-c97a233701d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXRhYmFzZSUyMGVycm9yfGVufDB8fHx8MTc extinguishersNDQyMzE4OHww&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "database error"
     },
     {
       "id": "blog-xss",
       "description": "Code snippet showing a cross-site scripting example.",
-      "imageUrl": "https://images.unsplash.com/photo-1633185075416-c9ef98858411?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxqYXZhc2NyaXB0JTIwY29kZXxlbnwwfHx8fDE3NjQzNTM2Mjh8MA&ixlibrb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1633185075416-c9ef98858411?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxqYXZhc2NyaXB0JTIwY29kZXxlbnwwfHx8fDE3NjQzNTM2Mjh8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "javascript code"
     },
     {
@@ -89,6 +89,24 @@
       "description": "The user interface of a web proxy tool.",
       "imageUrl": "https://images.unsplash.com/photo-1730130054404-c2bd8e7038c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c29mdHdhcmUlMjB1aXxlbnwwfHx8fDE3NjQ0MjMxODl8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "software ui"
+    },
+    {
+      "id": "blog-network-analysis",
+      "description": "Abstract visualization of network connections.",
+      "imageUrl": "https://images.unsplash.com/photo-1594998740131-43a084c8a82a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxuZXR3b3JrJTIwdHJhZmZpY3xlbnwwfHx8fDE3NjQ0MjM1MjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "network traffic"
+    },
+    {
+      "id": "blog-email-security",
+      "description": "An email icon with a security shield.",
+      "imageUrl": "https://images.unsplash.com/photo-1616499313437-f8231350a41d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlbWFpbCUyMHNlY3VyaXR5fGVufDB8fHx8MTc2NDM4NTc0MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "email security"
+    },
+    {
+      "id": "blog-event-logs",
+      "description": "Lines of code or logs in a terminal.",
+      "imageUrl": "https://images.unsplash.com/photo-1579834814343-00570a25567c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzeXN0ZW0lMjBsb2dzfGVufDB8fHx8MTc2NDQyMzUyMHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageHint": "system logs"
     }
   ]
 }
