@@ -43,21 +43,6 @@ service cloud.firestore {
     // ----------------------------------------------------------------------
 
     /**
-     * @description Controls access to project portfolio entries.
-     * @path /projects/{projectId}
-     * @allow (get) Any user, signed in or not, retrieving a single project.
-     * @deny (create) Any user attempting to create a new project.
-     * @principle Public Read, Admin Write: Data is public for viewing, but all modifications are locked down, pending implementation of a specific admin role.
-     */
-    match /projects/{projectId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if false; // TODO: Implement admin-only access. Example: request.auth.uid == 'YOUR_ADMIN_UID'
-      allow update: if false; // TODO: Implement admin-only access.
-      allow delete: if false; // TODO: Implement admin-only access.
-    }
-
-    /**
      * @description Manages access to skills and certifications.
      * @path /skills/{skillId}
      * @allow (list) Any user, signed in or not, listing all available skills.

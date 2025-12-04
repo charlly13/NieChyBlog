@@ -1,49 +1,6 @@
 
 {
   "entities": {
-    "Project": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Project",
-      "type": "object",
-      "description": "Represents a project showcased in the portfolio.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the project."
-        },
-        "title": {
-          "type": "string",
-          "description": "The title of the project."
-        },
-        "description": {
-          "type": "string",
-          "description": "A brief description of the project."
-        },
-        "liveLink": {
-          "type": "string",
-          "description": "URL to the live, cloud-based deployment of the project.",
-          "format": "uri"
-        },
-        "githubLink": {
-          "type": "string",
-          "description": "URL to the GitHub repository for the project.",
-          "format": "uri"
-        },
-        "imageLink": {
-          "type": "string",
-          "description": "URL to the image representing this project.",
-          "format": "uri"
-        }
-      },
-      "required": [
-        "id",
-        "title",
-        "description",
-        "liveLink",
-        "githubLink",
-        "imageLink"
-      ]
-    },
     "Skill": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Skill",
@@ -171,22 +128,6 @@
   },
   "firestore": {
     "structure": [
-      {
-        "path": "/projects/{projectId}",
-        "definition": {
-          "entityName": "Project",
-          "schema": {
-            "$ref": "#/backend/entities/Project"
-          },
-          "description": "Stores project entities, intended to be publicly readable.",
-          "params": [
-            {
-              "name": "projectId",
-              "description": "Unique identifier for the project."
-            }
-          ]
-        }
-      },
       {
         "path": "/skills/{skillId}",
         "definition": {

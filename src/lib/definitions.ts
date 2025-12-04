@@ -1,15 +1,4 @@
 
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  longDescription: string;
-  technologies: string[];
-  liveLink?: string;
-  repoLink?: string;
-  imageId: string;
-}
-
 export interface SkillSet {
   cloud: string[];
   programming: string[];

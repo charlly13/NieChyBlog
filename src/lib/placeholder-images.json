@@ -7,30 +7,6 @@
       "imageHint": "professional woman"
     },
     {
-      "id": "project-cloud-dashboard",
-      "description": "Dashboard showing cloud metrics.",
-      "imageUrl": "https://images.unsplash.com/photo-1635183607544-bf69187cc310?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkYXNoYm9hcmQlMjB1aXxlbnwwfHx8fDE3NjQ0MjMxODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "dashboard ui"
-    },
-    {
-      "id": "project-security-scanner",
-      "description": "A web application security scanner interface.",
-      "imageUrl": "https://images.unsplash.com/photo-1620825937374-87fc7d6bddc2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjeWJlciUyMHNlY3VyaXR5fGVufDB8fHx8MTc2NDM1MzI2MXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cyber security"
-    },
-    {
-      "id": "project-portfolio-site",
-      "description": "The portfolio website itself.",
-      "imageUrl": "https://images.unsplash.com/photo-1559028012-481c04fa702d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3ZWIlMjBkZXNpZ258ZW58MHx8fHwxNzY0MzI5NDQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "web design"
-    },
-    {
-      "id": "project-ci-cd-pipeline",
-      "description": "Visualization of a CI/CD pipeline.",
-      "imageUrl": "https://images.unsplash.com/photo-1635145613344-3e59b1e8afd0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXZvcHMlMjBwaXBlbGluZXxlbnwwfHx8fDE3NjQ0MTg4MzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "devops pipeline"
-    },
-    {
       "id": "blog-intro-security",
       "description": "Abstract image representing IT security concepts.",
       "imageUrl": "https://images.unsplash.com/photo-1667453466805-75bbf36e8707?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkaWdpdGFsJTIwc2VjdXJpdHl8ZW58MHx8fHwxNzY0Mzg1NzQwfDA&ixlib=rb-4.1.0&q=80&w=1080",

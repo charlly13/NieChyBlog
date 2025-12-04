@@ -1,4 +1,4 @@
-import type { Project, SkillSet, Blog } from "./definitions";
+import type { SkillSet, Blog } from "./definitions";
 import { slugify } from "./utils";
 
 export const skills: SkillSet = {
@@ -51,48 +51,6 @@ export const skills: SkillSet = {
     "Technical Communication"
   ]
 };
-
-export const projects: Project[] = [
-  {
-    id: "cloud-dashboard",
-    title: "Cloud Monitoring Dashboard",
-    description: "A real-time dashboard for visualizing cloud infrastructure metrics.",
-    longDescription: "This project involved creating a comprehensive dashboard to monitor key performance indicators of a cloud environment. It connects to various cloud APIs (like AWS CloudWatch) to pull metrics for CPU usage, memory, network traffic, and application latency. The frontend is built with React and uses data visualization libraries to present the information in an intuitive way.",
-    technologies: ["React", "TypeScript", "Node.js", "AWS SDK", "Chart.js"],
-    liveLink: "#",
-    repoLink: "#",
-    imageId: "project-cloud-dashboard",
-  },
-  {
-    id: "web-security-scanner",
-    title: "Web Application Security Scanner",
-    description: "A tool to automatically scan web apps for common vulnerabilities.",
-    longDescription: "Developed a security tool that automates the process of finding vulnerabilities like SQL Injection, XSS, and CSRF. The tool crawls a target website and runs a series of tests against each endpoint. It generates a detailed report with findings and remediation advice. This project deepened my understanding of web security principles.",
-    technologies: ["Python", "Flask", "OWASP ZAP API", "SQLite"],
-    liveLink: "#",
-    repoLink: "#",
-    imageId: "project-security-scanner",
-  },
-  {
-    id: "portfolio-website",
-    title: "Personal Portfolio Website",
-    description: "This very website, built to showcase my skills and projects.",
-    longDescription: "My personal portfolio, designed to be a central hub for my professional identity. It's built with Next.js for high performance and SEO, styled with Tailwind CSS for a modern look, and leverages server components and server actions. The site is fully responsive and includes AI-powered features for blog suggestions and feedback analysis.",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Genkit"],
-    liveLink: "/",
-    repoLink: "#",
-    imageId: "project-portfolio-site",
-  },
-  {
-    id: "serverless-cicd-pipeline",
-    title: "Serverless CI/CD Pipeline",
-    description: "An automated pipeline for deploying serverless applications.",
-    longDescription: "Designed and implemented a CI/CD pipeline for serverless applications using AWS services like CodePipeline, CodeBuild, and CloudFormation. The pipeline automatically builds, tests, and deploys code changes to a Lambda function, ensuring fast and reliable releases. This project provided hands-on experience with Infrastructure as Code and DevOps best practices.",
-    technologies: ["AWS CodePipeline", "AWS Lambda", "CloudFormation", "Python"],
-    repoLink: "#",
-    imageId: "project-ci-cd-pipeline",
-  },
-];
 
 export const blogPostsForSeed: Omit<Blog, 'slug' | 'id'>[] = [
     {
