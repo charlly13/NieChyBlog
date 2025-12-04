@@ -2,10 +2,11 @@
 
 'use client';
 
-import { useActionState } from "react";
+import { useActionState, useState, useEffect } from "react";
 import { useFirebase, useDoc, useMemoFirebase } from "@/firebase";
 import { doc, collection } from "firebase/firestore";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Blog } from "@/lib/definitions";
 import { updateBlogPost, type BlogFormState } from "@/lib/actions";
@@ -46,6 +47,7 @@ function DeleteButton() {
 
 export default function EditBlogPostPage({ params }: { params: { slug: string } }) {
   const { firestore } = useFirebase();
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
 
   const blogDocRef = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -57,6 +59,26 @@ export default function EditBlogPostPage({ params }: { params: { slug: string } 
   const initialState: BlogFormState = {};
   const updateBlogPostWithSlug = updateBlogPost.bind(null, params.slug);
   const [state, formAction] = useActionState(updateBlogPostWithSlug, initialState);
+
+  useEffect(() => {
+    if (post?.imageUrl) {
+        setPreviewImage(post.imageUrl);
+    }
+  }, [post]);
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPreviewImage(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    } else {
+        setPreviewImage(post?.imageUrl ?? null);
+    }
+  };
+
 
   if (isLoading) {
     return (
@@ -115,23 +137,21 @@ export default function EditBlogPostPage({ params }: { params: { slug: string } 
         </CardHeader>
         <CardContent>
            <form action={formAction} className="space-y-6">
-            {state.message && state.issues && (
-              <Alert variant="destructive">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>{state.message}</AlertTitle>
-                <AlertDescription>
-                  <ul className="list-disc list-inside">
-                    {state.issues.map(issue => <li key={issue}>{issue}</li>)}
-                  </ul>
-                </AlertDescription>
-              </Alert>
-            )}
-             {state.message && !state.issues && (
-                 <Alert>
+             {state.message && (
+                <Alert variant={state.issues ? "destructive" : "default"}>
                     <AlertCircle className="h-4 w-4" />
                     <AlertTitle>{state.message}</AlertTitle>
+                    {state.issues && (
+                        <AlertDescription>
+                            <ul className="list-disc list-inside">
+                                {state.issues.map(issue => <li key={issue}>{issue}</li>)}
+                            </ul>
+                        </AlertDescription>
+                    )}
                 </Alert>
-             )}
+            )}
+
+            <input type="hidden" name="imageUrl" value={post.imageUrl} />
 
             <div className="space-y-2">
               <Label htmlFor="title">Title</Label>
@@ -179,17 +199,22 @@ export default function EditBlogPostPage({ params }: { params: { slug: string } 
             </div>
             
             <div className="space-y-2">
-                <Label htmlFor="imageId">Image ID</Label>
-                <Input id="imageId" name="imageId" placeholder="e.g., blog-intro-security" defaultValue={state.fields?.imageId ?? post.imageId} required />
-                 <p className="text-sm text-muted-foreground">
-                    Find available IDs in <code className="bg-muted px-1 rounded">src/lib/placeholder-images.json</code>
-                 </p>
+                <Label htmlFor="image">Featured Image</Label>
+                <Input id="image" name="image" type="file" accept="image/png, image/jpeg, image/webp" onChange={handleImageChange} />
+                <p className="text-sm text-muted-foreground">
+                    Upload a new image to replace the existing one (max 5MB).
+                </p>
+                {previewImage && (
+                    <div className="mt-4">
+                         <Image src={previewImage} alt="Image preview" width={200} height={120} className="rounded-md object-cover" />
+                    </div>
+                )}
             </div>
 
             <div className="flex justify-between items-center">
                 <div className="flex gap-4">
                     <SubmitButton />
-                    <Button variant="outline" type="reset">Reset</Button>
+                    <Button variant="outline" type="reset" onClick={() => setPreviewImage(post.imageUrl)}>Reset</Button>
                 </div>
                 <DeleteButton />
             </div>

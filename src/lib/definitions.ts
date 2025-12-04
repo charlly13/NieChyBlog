@@ -16,6 +16,6 @@ export interface Blog {
   content: string;
   author: string;
   date: string;
-  imageId: string;
+  imageUrl: string;
   category: string;
 }

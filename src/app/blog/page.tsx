@@ -5,7 +5,6 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import BlogDate from "@/components/blog-date";
@@ -86,7 +85,6 @@ export default function BlogPage() {
           </Card>
         ))}
         {!isLoading && filteredBlogs.map((blog) => {
-          const blogImage = PlaceHolderImages.find(p => p.id === blog.imageId);
           return (
             <div key={blog.slug} className="group relative">
                <Button asChild variant="outline" size="sm" className="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -94,15 +92,13 @@ export default function BlogPage() {
               </Button>
               <Link href={`/blog/${blog.slug}`}>
                 <Card className="h-full flex flex-col overflow-hidden transition-all group-hover:shadow-xl group-hover:-translate-y-1">
-                  {blogImage && (
-                    <div className="overflow-hidden">
+                  {blog.imageUrl && (
+                    <div className="overflow-hidden relative h-48 w-full">
                       <Image
-                        src={blogImage.imageUrl}
+                        src={blog.imageUrl}
                         alt={blog.title}
-                        width={600}
-                        height={400}
-                        className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        data-ai-hint={blogImage.imageHint}
+                        fill
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
                   )}

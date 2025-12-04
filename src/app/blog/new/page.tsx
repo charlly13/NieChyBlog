@@ -50,15 +50,17 @@ export default function NewBlogPostPage() {
         </CardHeader>
         <CardContent>
           <form action={formAction} className="space-y-6">
-            {state.message && state.issues && (
-              <Alert variant="destructive">
+            {state.message && (
+              <Alert variant={state.issues ? "destructive" : "default"}>
                 <AlertCircle className="h-4 w-4" />
                 <AlertTitle>{state.message}</AlertTitle>
-                <AlertDescription>
-                  <ul className="list-disc list-inside">
-                    {state.issues.map(issue => <li key={issue}>{issue}</li>)}
-                  </ul>
-                </AlertDescription>
+                {state.issues && (
+                    <AlertDescription>
+                        <ul className="list-disc list-inside">
+                            {state.issues.map(issue => <li key={issue}>{issue}</li>)}
+                        </ul>
+                    </AlertDescription>
+                )}
               </Alert>
             )}
 
@@ -108,10 +110,10 @@ export default function NewBlogPostPage() {
             </div>
             
             <div className="space-y-2">
-                <Label htmlFor="imageId">Image ID</Label>
-                <Input id="imageId" name="imageId" placeholder="e.g., blog-intro-security" defaultValue={state.fields?.imageId} required />
+                <Label htmlFor="image">Featured Image</Label>
+                <Input id="image" name="image" type="file" required accept="image/png, image/jpeg, image/webp" />
                  <p className="text-sm text-muted-foreground">
-                    Find available IDs in <code className="bg-muted px-1 rounded">src/lib/placeholder-images.json</code>
+                    Upload an image for the blog post (max 5MB).
                  </p>
             </div>
 

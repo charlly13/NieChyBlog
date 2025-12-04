@@ -1,7 +1,6 @@
 'use client';
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import BlogSuggestions from "@/components/blog-suggestions";
 import BlogDate from "@/components/blog-date";
 import { useFirebase, useDoc, useMemoFirebase } from "@/firebase";
@@ -40,8 +39,6 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     notFound();
   }
 
-  const postImage = PlaceHolderImages.find((p) => p.id === post.imageId);
-
   return (
     <article className="container mx-auto max-w-4xl px-4 py-16">
       <header className="mb-8 text-center">
@@ -54,15 +51,14 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </div>
       </header>
 
-      {postImage && (
+      {post.imageUrl && (
         <div className="relative mb-8 h-64 md:h-96 w-full">
           <Image
-            src={postImage.imageUrl}
+            src={post.imageUrl}
             alt={post.title}
             fill
             className="rounded-lg object-cover shadow-lg"
             priority
-            data-ai-hint={postImage.imageHint}
           />
         </div>
       )}

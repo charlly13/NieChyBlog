@@ -62,9 +62,10 @@
           "description": "The date the blog entry was published.",
           "format": "date"
         },
-        "imageId": {
+        "imageUrl": {
           "type": "string",
-          "description": "ID for the placeholder image."
+          "description": "URL for the blog post's image.",
+          "format": "uri"
         },
         "category": {
           "type": "string",
@@ -78,7 +79,7 @@
         "content",
         "date",
         "author",
-        "imageId",
+        "imageUrl",
         "category"
       ]
     },
@@ -178,5 +179,14 @@
       }
     ],
     "reasoning": "The Firestore structure is designed to showcase projects, skills, blog entries, and collect user feedback. It emphasizes security and scalability by adhering to the principles of Authorization Independence and Structural Segregation. Each top-level collection is designed to hold a specific type of data with uniform security requirements.\n\n`projects`: Stores project entities. This collection is intended to be publicly readable, showcasing the portfolio owner's work. Security rules will ensure only the application can create/modify/delete projects.\n\n`skills`: Stores skill entities. Similar to projects, this collection is publicly readable and intended to highlight skills and certifications. Access to create/modify/delete skills is restricted to the application.\n\n`blogEntries`: Stores blog entries. This collection is publicly readable, providing cybersecurity content to visitors. The application controls creation, modification, and deletion of entries.\n\n`feedback`: Stores user feedback. This collection allows anyone to submit feedback. Security rules ensure that users can only create new feedback entries and cannot read, update, or delete existing ones.\n\nThis design achieves Authorization Independence by avoiding hierarchical dependencies. Each collection can be secured independently without relying on `get()` calls to parent documents. QAPs (Rules are not Filters) are supported through structural segregation. Each collection has a clear and homogeneous security posture, enabling efficient and secure list operations."
+  },
+  "storage": {
+    "buckets": [
+        {
+            "name": "$(BUCKET_ID).appspot.com",
+            "location": "us-central1",
+            "rules": "storage.rules"
+        }
+    ]
   }
 }

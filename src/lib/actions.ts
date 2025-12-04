@@ -5,10 +5,12 @@ import { z } from "zod";
 import { analyzeFeedbackSentiment } from "@/ai/flows/analyze-feedback-sentiment";
 import { generateBlogSuggestions } from "@/ai/flows/generate-blog-suggestions";
 import { revalidatePath } from "next/cache";
-import { collection, doc, deleteDoc } from "firebase/firestore";
+import { collection, doc } from "firebase/firestore";
+import { getStorage, ref, uploadString, getDownloadURL, deleteObject } from "firebase/storage";
 import { initializeFirebase, addDocumentNonBlocking, setDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase";
 import { slugify } from "./utils";
 import { redirect } from "next/navigation";
+import { v4 as uuidv4 } from 'uuid';
 
 const feedbackSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -89,13 +91,27 @@ export async function getBlogSuggestions(blogContent: string): Promise<BlogSugge
     }
 }
 
+const fileSchema = z.object({
+    image: z
+        .any()
+        .refine((file) => file?.size > 0, "Image is required.")
+        .refine(
+            (file) => file?.size < 5 * 1024 * 1024,
+            "Max image size is 5MB."
+        )
+        .refine(
+            (file) => ["image/jpeg", "image/png", "image/webp"].includes(file?.type),
+            "Only .jpg, .png, and .webp formats are supported."
+        ),
+});
+
 const blogPostSchema = z.object({
     title: z.string().min(5, 'Title must be at least 5 characters.'),
     description: z.string().min(10, 'Description must be at least 10 characters.'),
     content: z.string().min(50, 'Content must be at least 50 characters.'),
     author: z.string().min(3, 'Author name must be at least 3 characters.'),
     category: z.string().min(3, 'Category must be at least 3 characters.'),
-    imageId: z.string().min(3, 'Image ID must be at least 3 characters.')
+    imageUrl: z.string().optional(),
 });
 
 
@@ -105,17 +121,48 @@ export type BlogFormState = {
     fields?: Record<string, string>;
 }
 
-export async function createBlogPost(prevState: BlogFormState, formData: FormData): Promise<BlogFormState> {
-    const validatedFields = blogPostSchema.safeParse(Object.fromEntries(formData.entries()));
+async function uploadImageToStorage(image: File): Promise<string> {
+    const { storage } = initializeFirebase();
+    const fileExtension = image.name.split('.').pop();
+    const fileName = `${uuidv4()}.${fileExtension}`;
+    const storageRef = ref(storage, `blog-images/${fileName}`);
+    
+    const arrayBuffer = await image.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    const base64 = buffer.toString('base64');
+    const dataUrl = `data:${image.type};base64,${base64}`;
 
-    if (!validatedFields.success) {
+    await uploadString(storageRef, dataUrl, 'data_url');
+    const downloadUrl = await getDownloadURL(storageRef);
+    return downloadUrl;
+}
+
+export async function createBlogPost(prevState: BlogFormState, formData: FormData): Promise<BlogFormState> {
+    const rawData = Object.fromEntries(formData.entries());
+    const imageFile = rawData.image as File;
+
+    const validatedFields = blogPostSchema.safeParse(rawData);
+     if (!validatedFields.success) {
         const fields: Record<string, string> = {};
-        for (const key of Object.keys(Object.fromEntries(formData.entries()))) {
+        for (const key of Object.keys(rawData)) {
             fields[key] = formData.get(key)?.toString() ?? "";
         }
         return {
             message: "Please fix the errors below.",
             issues: validatedFields.error.issues.map((issue) => issue.message),
+            fields
+        };
+    }
+    
+    const validatedFile = fileSchema.safeParse({ image: imageFile });
+    if (!validatedFile.success) {
+        const fields: Record<string, string> = {};
+        for (const key of Object.keys(rawData)) {
+            fields[key] = formData.get(key)?.toString() ?? "";
+        }
+        return {
+            message: "Please fix the errors below.",
+            issues: validatedFile.error.issues.map((issue) => issue.message),
             fields
         };
     }
@@ -125,23 +172,26 @@ export async function createBlogPost(prevState: BlogFormState, formData: FormDat
         return { message: "Database not available. Please try again later." };
     }
 
-    const slug = slugify(validatedFields.data.title);
-    const postRef = doc(firestore, 'blogEntries', slug);
-
     try {
+        const imageUrl = await uploadImageToStorage(imageFile);
+        const slug = slugify(validatedFields.data.title);
+        const postRef = doc(firestore, 'blogEntries', slug);
+        
         const newPost = {
             ...validatedFields.data,
             id: slug,
             slug: slug,
+            imageUrl,
             date: new Date().toISOString().split('T')[0], // YYYY-MM-DD
         };
         
         setDocumentNonBlocking(postRef, newPost, { merge: false });
 
         revalidatePath('/blog');
-        revalidatePath('/admin/blog');
+        revalidatePath('/blog/new');
     
     } catch (e) {
+        console.error(e);
         return { message: "Failed to create post. Please try again." }
     }
 
@@ -149,15 +199,29 @@ export async function createBlogPost(prevState: BlogFormState, formData: FormDat
 }
 
 export async function updateBlogPost(slug: string, prevState: BlogFormState, formData: FormData): Promise<BlogFormState> {
-    const { firestore } = initializeFirebase();
+    const { firestore, storage } = initializeFirebase();
     const intent = formData.get('intent');
+    const rawData = Object.fromEntries(formData.entries());
 
     if (intent === 'delete') {
         try {
             const postRef = doc(firestore, 'blogEntries', slug);
+            
+            // Delete associated image from storage
+            const imageUrl = formData.get('imageUrl')?.toString();
+            if (imageUrl) {
+                try {
+                    const imageRef = ref(storage, imageUrl);
+                    await deleteObject(imageRef);
+                } catch (storageError: any) {
+                    // Log error but don't block deletion of post if image deletion fails
+                    console.warn(`Could not delete image ${imageUrl} from storage:`, storageError);
+                }
+            }
+
             deleteDocumentNonBlocking(postRef);
             revalidatePath('/blog');
-            revalidatePath('/admin/blog');
+            revalidatePath(`/blog/edit/${slug}`);
         } catch (e) {
             return { message: "Failed to delete post. Please try again." };
         }
@@ -165,11 +229,13 @@ export async function updateBlogPost(slug: string, prevState: BlogFormState, for
     }
 
     if (intent === 'update') {
-        const validatedFields = blogPostSchema.safeParse(Object.fromEntries(formData.entries()));
+        const imageFile = rawData.image as File;
+
+        const validatedFields = blogPostSchema.safeParse(rawData);
 
         if (!validatedFields.success) {
             const fields: Record<string, string> = {};
-            for (const key of Object.keys(Object.fromEntries(formData.entries()))) {
+            for (const key of Object.keys(rawData)) {
                 if (key !== 'intent') {
                     fields[key] = formData.get(key)?.toString() ?? "";
                 }
@@ -185,22 +251,50 @@ export async function updateBlogPost(slug: string, prevState: BlogFormState, for
         const newSlug = slugify(validatedFields.data.title);
 
         try {
+            let newImageUrl = formData.get('imageUrl')?.toString();
+
+            // If a new image is uploaded, upload it and delete the old one
+            if (imageFile && imageFile.size > 0) {
+                 const validatedFile = fileSchema.safeParse({ image: imageFile });
+                 if (!validatedFile.success) {
+                     return { 
+                         message: "Image validation failed.", 
+                         issues: validatedFile.error.issues.map(i => i.message)
+                    };
+                 }
+
+                // Delete old image
+                if (newImageUrl) {
+                   try {
+                        const oldImageRef = ref(storage, newImageUrl);
+                        await deleteObject(oldImageRef);
+                    } catch (storageError: any) {
+                        console.warn(`Could not delete old image ${newImageUrl}:`, storageError);
+                    }
+                }
+                // Upload new image
+                newImageUrl = await uploadImageToStorage(imageFile);
+            }
+            
+            const postData = {
+                ...validatedFields.data,
+                imageUrl: newImageUrl
+            };
+
+
             // If slug changes, we need to create a new document and delete the old one
             if (slug !== newSlug) {
                  const newPostRef = doc(firestore, 'blogEntries', newSlug);
-                 const postData = {
-                    ...validatedFields.data,
+                 const fullPostData = {
+                    ...postData,
                     id: newSlug,
                     slug: newSlug,
                     date: new Date().toISOString().split('T')[0],
                 };
-                setDocumentNonBlocking(newPostRef, postData, { merge: false });
+                setDocumentNonBlocking(newPostRef, fullPostData, { merge: false });
                 deleteDocumentNonBlocking(postRef);
 
             } else {
-                 const postData = {
-                    ...validatedFields.data,
-                };
                 setDocumentNonBlocking(postRef, postData, { merge: true });
             }
            
@@ -209,14 +303,16 @@ export async function updateBlogPost(slug: string, prevState: BlogFormState, for
             if (slug !== newSlug) {
                 revalidatePath(`/blog/${newSlug}`);
             }
-            revalidatePath('/admin/blog');
+             revalidatePath(`/blog/edit/${slug}`);
+             revalidatePath(`/blog/edit/${newSlug}`);
 
         } catch (e) {
+            console.error(e);
             return { message: "Failed to update post. Please try again." };
         }
 
         if (slug !== newSlug) {
-            redirect('/blog');
+            redirect(`/blog/edit/${newSlug}`);
         }
 
         return { message: "Post updated successfully!" };
