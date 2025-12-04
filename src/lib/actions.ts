@@ -1,11 +1,14 @@
+
 "use server";
 
 import { z } from "zod";
 import { analyzeFeedbackSentiment } from "@/ai/flows/analyze-feedback-sentiment";
 import { generateBlogSuggestions } from "@/ai/flows/generate-blog-suggestions";
 import { revalidatePath } from "next/cache";
-import { collection } from "firebase/firestore";
-import { initializeFirebase, addDocumentNonBlocking } from "@/firebase";
+import { collection, doc } from "firebase/firestore";
+import { initializeFirebase, addDocumentNonBlocking, setDocumentNonBlocking } from "@/firebase";
+import { slugify } from "./utils";
+import { redirect } from "next/navigation";
 
 const feedbackSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -84,4 +87,63 @@ export async function getBlogSuggestions(blogContent: string): Promise<BlogSugge
         console.error("Error generating blog suggestions:", error);
         return { error: "Failed to generate suggestions. Please try again." };
     }
+}
+
+const blogPostSchema = z.object({
+    title: z.string().min(5, 'Title must be at least 5 characters.'),
+    description: z.string().min(10, 'Description must be at least 10 characters.'),
+    content: z.string().min(50, 'Content must be at least 50 characters.'),
+    author: z.string().min(3, 'Author name must be at least 3 characters.'),
+    category: z.string().min(3, 'Category must be at least 3 characters.'),
+    imageId: z.string().min(3, 'Image ID must be at least 3 characters.')
+});
+
+
+export type BlogFormState = {
+    message?: string;
+    issues?: string[];
+    fields?: Record<string, string>;
+}
+
+export async function createBlogPost(prevState: BlogFormState, formData: FormData): Promise<BlogFormState> {
+    const validatedFields = blogPostSchema.safeParse(Object.fromEntries(formData.entries()));
+
+    if (!validatedFields.success) {
+        const fields: Record<string, string> = {};
+        for (const key of Object.keys(Object.fromEntries(formData.entries()))) {
+            fields[key] = formData.get(key)?.toString() ?? "";
+        }
+        return {
+            message: "Please fix the errors below.",
+            issues: validatedFields.error.issues.map((issue) => issue.message),
+            fields
+        };
+    }
+
+    const { firestore } = initializeFirebase();
+    if (!firestore) {
+        return { message: "Database not available. Please try again later." };
+    }
+
+    const slug = slugify(validatedFields.data.title);
+    const postRef = doc(firestore, 'blogEntries', slug);
+
+    try {
+        const newPost = {
+            ...validatedFields.data,
+            id: slug,
+            slug: slug,
+            date: new Date().toISOString().split('T')[0], // YYYY-MM-DD
+        };
+        
+        setDocumentNonBlocking(postRef, newPost, { merge: false });
+
+        revalidatePath('/blog');
+        revalidatePath('/admin/blog');
+    
+    } catch (e) {
+        return { message: "Failed to create post. Please try again." }
+    }
+
+    redirect('/admin/blog');
 }
