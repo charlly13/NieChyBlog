@@ -145,7 +145,7 @@ export async function createBlogPost(prevState: BlogFormState, formData: FormDat
         return { message: "Failed to create post. Please try again." }
     }
 
-    redirect('/admin/blog');
+    redirect('/blog');
 }
 
 export async function updateBlogPost(slug: string, prevState: BlogFormState, formData: FormData): Promise<BlogFormState> {
@@ -161,7 +161,7 @@ export async function updateBlogPost(slug: string, prevState: BlogFormState, for
         } catch (e) {
             return { message: "Failed to delete post. Please try again." };
         }
-        redirect('/admin/blog');
+        redirect('/blog');
     }
 
     if (intent === 'update') {
@@ -216,7 +216,7 @@ export async function updateBlogPost(slug: string, prevState: BlogFormState, for
         }
 
         if (slug !== newSlug) {
-            redirect('/admin/blog');
+            redirect('/blog');
         }
 
         return { message: "Post updated successfully!" };

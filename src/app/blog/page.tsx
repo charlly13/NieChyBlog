@@ -12,6 +12,7 @@ import BlogDate from "@/components/blog-date";
 import { collection, orderBy, query } from "firebase/firestore";
 import type { Blog } from "@/lib/definitions";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PlusCircle } from "lucide-react";
 
 export default function BlogPage() {
   const { firestore } = useFirebase();
@@ -48,6 +49,15 @@ export default function BlogPage() {
         </p>
       </div>
 
+       <div className="flex justify-center items-center mb-8">
+        <Button asChild>
+          <Link href="/blog/new">
+            <PlusCircle className="mr-2 h-4 w-4" />
+            New Post
+          </Link>
+        </Button>
+      </div>
+
       <div className="flex justify-center flex-wrap gap-2 mb-8">
         {allCategories.map(category => (
           <Button
@@ -78,31 +88,36 @@ export default function BlogPage() {
         {!isLoading && filteredBlogs.map((blog) => {
           const blogImage = PlaceHolderImages.find(p => p.id === blog.imageId);
           return (
-            <Link key={blog.slug} href={`/blog/${blog.slug}`} className="group">
-              <Card className="h-full flex flex-col overflow-hidden transition-all group-hover:shadow-xl group-hover:-translate-y-1">
-                {blogImage && (
-                  <div className="overflow-hidden">
-                    <Image
-                      src={blogImage.imageUrl}
-                      alt={blog.title}
-                      width={600}
-                      height={400}
-                      className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      data-ai-hint={blogImage.imageHint}
-                    />
-                  </div>
-                )}
-                <CardHeader>
-                  <CardTitle className="group-hover:text-primary transition-colors">{blog.title}</CardTitle>
-                  <CardDescription>
-                    <BlogDate dateString={blog.date} />
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground line-clamp-3">{blog.description}</p>
-                </CardContent>
-              </Card>
-            </Link>
+            <div key={blog.slug} className="group relative">
+               <Button asChild variant="outline" size="sm" className="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+                <Link href={`/blog/edit/${blog.slug}`}>Edit</Link>
+              </Button>
+              <Link href={`/blog/${blog.slug}`}>
+                <Card className="h-full flex flex-col overflow-hidden transition-all group-hover:shadow-xl group-hover:-translate-y-1">
+                  {blogImage && (
+                    <div className="overflow-hidden">
+                      <Image
+                        src={blogImage.imageUrl}
+                        alt={blog.title}
+                        width={600}
+                        height={400}
+                        className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        data-ai-hint={blogImage.imageHint}
+                      />
+                    </div>
+                  )}
+                  <CardHeader>
+                    <CardTitle className="group-hover:text-primary transition-colors">{blog.title}</CardTitle>
+                    <CardDescription>
+                      <BlogDate dateString={blog.date} />
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex-grow">
+                    <p className="text-muted-foreground line-clamp-3">{blog.description}</p>
+                  </CardContent>
+                </Card>
+              </Link>
+            </div>
           );
         })}
       </div>

@@ -9,9 +9,8 @@ import { useUser } from "@/firebase";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { handleSignOut } from "@/lib/auth-actions";
 
-const publicNavLinks = [
+const navLinks = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
@@ -19,17 +18,9 @@ const publicNavLinks = [
   { href: "/feedback", label: "Feedback" },
 ];
 
-const adminNavLinks = [
-    { href: "/admin/blog", label: "Manage Blog" },
-];
-
-
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-  const { user, isUserLoading } = useUser();
-
-  const navLinks = user ? [...publicNavLinks, ...adminNavLinks] : publicNavLinks;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -96,19 +87,6 @@ export default function Header() {
         )}
 
         <div className="flex flex-1 items-center justify-end space-x-4">
-            {!isUserLoading && (
-                <>
-                {user ? (
-                    <form action={handleSignOut}>
-                        <Button variant="outline" size="sm">Sign Out</Button>
-                    </form>
-                ) : (
-                    <Button asChild size="sm">
-                        <Link href="/login">Admin Login</Link>
-                    </Button>
-                )}
-                </>
-            )}
             <ThemeToggle />
         </div>
       </div>

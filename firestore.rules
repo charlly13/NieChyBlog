@@ -82,9 +82,9 @@ service cloud.firestore {
     match /blogEntries/{blogEntryId} {
       allow get: if true;
       allow list: if true;
-      allow create: if false; // TODO: Implement admin-only access. Example: request.auth.uid == 'YOUR_ADMIN_UID'
-      allow update: if false; // TODO: Implement admin-only access.
-      allow delete: if false; // TODO: Implement admin-only access.
+      allow create: if true; 
+      allow update: if true;
+      allow delete: if true;
     }
 
     /**
