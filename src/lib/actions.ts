@@ -4,6 +4,8 @@ import { z } from "zod";
 import { analyzeFeedbackSentiment } from "@/ai/flows/analyze-feedback-sentiment";
 import { generateBlogSuggestions } from "@/ai/flows/generate-blog-suggestions";
 import { revalidatePath } from "next/cache";
+import { collection } from "firebase/firestore";
+import { initializeFirebase, addDocumentNonBlocking } from "@/firebase";
 
 const feedbackSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -41,8 +43,13 @@ export async function handleFeedback(
   const feedbackText = validatedFields.data.feedback;
 
   try {
-    // Here you would typically save the data to Firestore
-    // e.g., await db.collection('feedback').add(validatedFields.data);
+    const { firestore } = initializeFirebase();
+    const feedbackCollection = collection(firestore, "feedback");
+    
+    addDocumentNonBlocking(feedbackCollection, {
+      ...validatedFields.data,
+      submissionDate: new Date().toISOString(),
+    });
     
     const sentimentAnalysis = await analyzeFeedbackSentiment({ feedbackText });
 
