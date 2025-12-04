@@ -27,7 +27,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending}>
+    <Button type="submit" disabled={pending} name="intent" value="update">
       {pending ? "Updating..." : "Update Post"}
     </Button>
   );

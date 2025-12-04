@@ -164,56 +164,63 @@ export async function updateBlogPost(slug: string, prevState: BlogFormState, for
         redirect('/admin/blog');
     }
 
+    if (intent === 'update') {
+        const validatedFields = blogPostSchema.safeParse(Object.fromEntries(formData.entries()));
 
-    const validatedFields = blogPostSchema.safeParse(Object.fromEntries(formData.entries()));
-
-    if (!validatedFields.success) {
-        const fields: Record<string, string> = {};
-        for (const key of Object.keys(Object.fromEntries(formData.entries()))) {
-            fields[key] = formData.get(key)?.toString() ?? "";
+        if (!validatedFields.success) {
+            const fields: Record<string, string> = {};
+            for (const key of Object.keys(Object.fromEntries(formData.entries()))) {
+                if (key !== 'intent') {
+                    fields[key] = formData.get(key)?.toString() ?? "";
+                }
+            }
+            return {
+                message: "Please fix the errors below.",
+                issues: validatedFields.error.issues.map((issue) => issue.message),
+                fields
+            };
         }
-        return {
-            message: "Please fix the errors below.",
-            issues: validatedFields.error.issues.map((issue) => issue.message),
-            fields
-        };
+        
+        const postRef = doc(firestore, 'blogEntries', slug);
+        const newSlug = slugify(validatedFields.data.title);
+
+        try {
+            // If slug changes, we need to create a new document and delete the old one
+            if (slug !== newSlug) {
+                 const newPostRef = doc(firestore, 'blogEntries', newSlug);
+                 const postData = {
+                    ...validatedFields.data,
+                    id: newSlug,
+                    slug: newSlug,
+                    date: new Date().toISOString().split('T')[0],
+                };
+                setDocumentNonBlocking(newPostRef, postData, { merge: false });
+                deleteDocumentNonBlocking(postRef);
+
+            } else {
+                 const postData = {
+                    ...validatedFields.data,
+                };
+                setDocumentNonBlocking(postRef, postData, { merge: true });
+            }
+           
+            revalidatePath('/blog');
+            revalidatePath(`/blog/${slug}`);
+            if (slug !== newSlug) {
+                revalidatePath(`/blog/${newSlug}`);
+            }
+            revalidatePath('/admin/blog');
+
+        } catch (e) {
+            return { message: "Failed to update post. Please try again." };
+        }
+
+        if (slug !== newSlug) {
+            redirect('/admin/blog');
+        }
+
+        return { message: "Post updated successfully!" };
     }
     
-    const postRef = doc(firestore, 'blogEntries', slug);
-    const newSlug = slugify(validatedFields.data.title);
-
-    try {
-        // If slug changes, we need to create a new document and delete the old one
-        if (slug !== newSlug) {
-             const newPostRef = doc(firestore, 'blogEntries', newSlug);
-             const postData = {
-                ...validatedFields.data,
-                id: newSlug,
-                slug: newSlug,
-                date: new Date().toISOString().split('T')[0],
-            };
-            setDocumentNonBlocking(newPostRef, postData, { merge: false });
-            deleteDocumentNonBlocking(postRef);
-
-        } else {
-             const postData = {
-                ...validatedFields.data,
-            };
-            setDocumentNonBlocking(postRef, postData, { merge: true });
-        }
-       
-        revalidatePath('/blog');
-        revalidatePath(`/blog/${slug}`);
-        revalidatePath(`/blog/${newSlug}`);
-        revalidatePath('/admin/blog');
-
-    } catch (e) {
-        return { message: "Failed to update post. Please try again." };
-    }
-
-    if (slug !== newSlug) {
-        redirect('/admin/blog');
-    }
-
-    return { message: "Post updated successfully!" };
+    return { message: "Invalid action."};
 }
