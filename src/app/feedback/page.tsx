@@ -1,7 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
-import { useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef } from "react";
+import { useFormStatus } from "react-dom";
 import {
   Card,
   CardContent,
@@ -27,7 +27,7 @@ function SubmitButton() {
 
 export default function FeedbackPage() {
   const initialState: FeedbackFormState = { message: "" };
-  const [state, formAction] = useFormState(handleFeedback, initialState);
+  const [state, formAction] = useActionState(handleFeedback, initialState);
   const formRef = useRef<HTMLFormElement>(null);
   const { toast } = useToast();
 
