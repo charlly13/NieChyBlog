@@ -5,8 +5,8 @@ import { z } from "zod";
 import { analyzeFeedbackSentiment } from "@/ai/flows/analyze-feedback-sentiment";
 import { generateBlogSuggestions } from "@/ai/flows/generate-blog-suggestions";
 import { revalidatePath } from "next/cache";
-import { collection, doc } from "firebase/firestore";
-import { initializeFirebase, addDocumentNonBlocking, setDocumentNonBlocking } from "@/firebase";
+import { collection, doc, deleteDoc } from "firebase/firestore";
+import { initializeFirebase, addDocumentNonBlocking, setDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase";
 import { slugify } from "./utils";
 import { redirect } from "next/navigation";
 
@@ -146,4 +146,74 @@ export async function createBlogPost(prevState: BlogFormState, formData: FormDat
     }
 
     redirect('/admin/blog');
+}
+
+export async function updateBlogPost(slug: string, prevState: BlogFormState, formData: FormData): Promise<BlogFormState> {
+    const { firestore } = initializeFirebase();
+    const intent = formData.get('intent');
+
+    if (intent === 'delete') {
+        try {
+            const postRef = doc(firestore, 'blogEntries', slug);
+            deleteDocumentNonBlocking(postRef);
+            revalidatePath('/blog');
+            revalidatePath('/admin/blog');
+        } catch (e) {
+            return { message: "Failed to delete post. Please try again." };
+        }
+        redirect('/admin/blog');
+    }
+
+
+    const validatedFields = blogPostSchema.safeParse(Object.fromEntries(formData.entries()));
+
+    if (!validatedFields.success) {
+        const fields: Record<string, string> = {};
+        for (const key of Object.keys(Object.fromEntries(formData.entries()))) {
+            fields[key] = formData.get(key)?.toString() ?? "";
+        }
+        return {
+            message: "Please fix the errors below.",
+            issues: validatedFields.error.issues.map((issue) => issue.message),
+            fields
+        };
+    }
+    
+    const postRef = doc(firestore, 'blogEntries', slug);
+    const newSlug = slugify(validatedFields.data.title);
+
+    try {
+        // If slug changes, we need to create a new document and delete the old one
+        if (slug !== newSlug) {
+             const newPostRef = doc(firestore, 'blogEntries', newSlug);
+             const postData = {
+                ...validatedFields.data,
+                id: newSlug,
+                slug: newSlug,
+                date: new Date().toISOString().split('T')[0],
+            };
+            setDocumentNonBlocking(newPostRef, postData, { merge: false });
+            deleteDocumentNonBlocking(postRef);
+
+        } else {
+             const postData = {
+                ...validatedFields.data,
+            };
+            setDocumentNonBlocking(postRef, postData, { merge: true });
+        }
+       
+        revalidatePath('/blog');
+        revalidatePath(`/blog/${slug}`);
+        revalidatePath(`/blog/${newSlug}`);
+        revalidatePath('/admin/blog');
+
+    } catch (e) {
+        return { message: "Failed to update post. Please try again." };
+    }
+
+    if (slug !== newSlug) {
+        redirect('/admin/blog');
+    }
+
+    return { message: "Post updated successfully!" };
 }
