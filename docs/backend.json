@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "Project": {
@@ -83,6 +84,10 @@
           "type": "string",
           "description": "Unique identifier for the blog entry."
         },
+        "slug": {
+          "type": "string",
+          "description": "URL-friendly slug for the blog entry."
+        },
         "title": {
           "type": "string",
           "description": "The title of the blog entry."
@@ -91,24 +96,33 @@
           "type": "string",
           "description": "The main content of the blog entry (e.g., HTML or Markdown)."
         },
-        "publicationDate": {
+        "author": {
           "type": "string",
-          "description": "The date and time the blog entry was published.",
-          "format": "date-time"
+          "description": "The author of the blog entry."
         },
-        "tags": {
-          "type": "array",
-          "description": "tags of the blog",
-          "items": {
-            "type": "string"
-          }
+        "date": {
+          "type": "string",
+          "description": "The date the blog entry was published.",
+          "format": "date"
+        },
+        "imageId": {
+          "type": "string",
+          "description": "ID for the placeholder image."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the blog post."
         }
       },
       "required": [
         "id",
+        "slug",
         "title",
         "content",
-        "publicationDate"
+        "date",
+        "author",
+        "imageId",
+        "category"
       ]
     },
     "Feedback": {

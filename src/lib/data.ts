@@ -94,7 +94,7 @@ export const projects: Project[] = [
   },
 ];
 
-const blogPosts: Omit<Blog, 'slug'>[] = [
+export const blogPostsForSeed: Omit<Blog, 'slug' | 'id'>[] = [
     {
         title: "Introduction to the Importance of IT Security",
         description: "A beginner's guide to the fundamental concepts of IT security and why it's more important than ever.",
@@ -213,7 +213,8 @@ const blogPosts: Omit<Blog, 'slug'>[] = [
     }
 ];
 
-export const blogs: Blog[] = blogPosts.map(post => ({
+export const blogs: Blog[] = blogPostsForSeed.map(post => ({
   ...post,
+  id: slugify(post.title),
   slug: slugify(post.title),
 }));

@@ -1,24 +1,41 @@
 // src/app/blog/page.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { blogs } from "@/lib/data";
+import { useCollection, useFirebase, useMemoFirebase } from "@/firebase";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import BlogDate from "@/components/blog-date";
-
-const allCategories = ["All", ...Array.from(new Set(blogs.map(blog => blog.category)))];
+import { collection, orderBy, query } from "firebase/firestore";
+import type { Blog } from "@/lib/definitions";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function BlogPage() {
+  const { firestore } = useFirebase();
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const sortedBlogs = blogs.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  const filteredBlogs = selectedCategory === "All"
-    ? sortedBlogs
-    : sortedBlogs.filter(blog => blog.category === selectedCategory);
+  const blogsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, "blogEntries"), orderBy("date", "desc"));
+  }, [firestore]);
+
+  const { data: blogs, isLoading } = useCollection<Blog>(blogsQuery);
+
+  const allCategories = useMemo(() => {
+    if (!blogs) return ["All"];
+    return ["All", ...Array.from(new Set(blogs.map(blog => blog.category)))];
+  }, [blogs]);
+
+  const filteredBlogs = useMemo(() => {
+    if (!blogs) return [];
+    if (selectedCategory === "All") {
+      return blogs;
+    }
+    return blogs.filter(blog => blog.category === selectedCategory);
+  }, [blogs, selectedCategory]);
 
   return (
     <div className="container mx-auto max-w-6xl px-4 py-16">
@@ -44,7 +61,21 @@ export default function BlogPage() {
       </div>
 
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {filteredBlogs.map((blog) => {
+        {isLoading && Array.from({ length: 3 }).map((_, i) => (
+          <Card key={i} className="flex flex-col">
+            <Skeleton className="h-48 w-full" />
+            <CardHeader>
+              <Skeleton className="h-6 w-3/4" />
+              <Skeleton className="h-4 w-1/2" />
+            </CardHeader>
+            <CardContent>
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-full mt-2" />
+              <Skeleton className="h-4 w-2/3 mt-2" />
+            </CardContent>
+          </Card>
+        ))}
+        {!isLoading && filteredBlogs.map((blog) => {
           const blogImage = PlaceHolderImages.find(p => p.id === blog.imageId);
           return (
             <Link key={blog.slug} href={`/blog/${blog.slug}`} className="group">
