@@ -1,0 +1,105 @@
+/**
+ * This Firestore Security Ruleset is designed for a public-facing portfolio application.
+ *
+ * Core Philosophy:
+ * The security model follows a "Public Read, Admin Write" pattern for all content collections
+ * (`projects`, `skills`, `blogEntries`). A special "write-only dropbox" pattern is used for the
+ * `feedback` collection, allowing any user to submit data without being able to read, update,
+ * or delete any other submissions. This provides maximum public visibility for content while
+ * securing all data modification and private feedback.
+ *
+ * Data Structure:
+ * The data structure is flat, consisting of four top-level collections. This design avoids
+ * complex hierarchical rules and `get()` calls, leading to better performance and simpler,
+ * more auditable security logic.
+ *
+ * Key Security Decisions:
+ * - Public Content: `projects`, `skills`, and `blogEntries` are fully public and readable by
+ *   anyone, including unauthenticated visitors, to ensure the portfolio is visible.
+ * - Admin-Only Writes: All write operations (create, update, delete) on content collections are
+ *   initially disabled (`if false`). This is a secure default, requiring the developer to
+ *   explicitly implement their own admin authentication logic (e.g., checking for a specific admin UID).
+ * - Feedback Dropbox: The `feedback` collection allows anyone to `create` a new document.
+ *   However, all read, update, and delete operations are denied to protect the privacy of
+ *   submissions. Only a designated admin should be given access to read or delete feedback.
+ *
+ * Denormalization for Authorization:
+ * This ruleset uses a simple, flat structure where authorization does not depend on related
+ * documents. Therefore, no denormalization is required for security checks, and costly `get()`
+ * calls are completely avoided.
+ *
+ * Structural Segregation:
+ * The use of separate top-level collections for `projects`, `skills`, `blogEntries`, and
+ * `feedback` is a prime example of structural segregation. It ensures that the security posture
+ * for each data type is uniform and distinct, enabling safe and efficient list queries. For
+ * example, public content is cleanly separated from private user feedback.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ----------------------------------------------------------------------
+    // Collection Rules
+    // ----------------------------------------------------------------------
+
+    /**
+     * @description Controls access to project portfolio entries.
+     * @path /projects/{projectId}
+     * @allow (get) Any user, signed in or not, retrieving a single project.
+     * @deny (create) Any user attempting to create a new project.
+     * @principle Public Read, Admin Write: Data is public for viewing, but all modifications are locked down, pending implementation of a specific admin role.
+     */
+    match /projects/{projectId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false; // TODO: Implement admin-only access. Example: request.auth.uid == 'YOUR_ADMIN_UID'
+      allow update: if false; // TODO: Implement admin-only access.
+      allow delete: if false; // TODO: Implement admin-only access.
+    }
+
+    /**
+     * @description Manages access to skills and certifications.
+     * @path /skills/{skillId}
+     * @allow (list) Any user, signed in or not, listing all available skills.
+     * @deny (update) Any user attempting to modify an existing skill.
+     * @principle Public Read, Admin Write: Data is public for viewing, but all modifications are locked down, pending implementation of a specific admin role.
+     */
+    match /skills/{skillId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false; // TODO: Implement admin-only access. Example: request.auth.uid == 'YOUR_ADMIN_UID'
+      allow update: if false; // TODO: Implement admin-only access.
+      allow delete: if false; // TODO: Implement admin-only access.
+    }
+
+    /**
+     * @description Governs access to public blog entries.
+     * @path /blogEntries/{blogEntryId}
+     * @allow (get) Any anonymous visitor reading a blog post.
+     * @deny (delete) Any user trying to delete a blog post.
+     * @principle Public Read, Admin Write: Data is public for viewing, but all modifications are locked down, pending implementation of a specific admin role.
+     */
+    match /blogEntries/{blogEntryId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false; // TODO: Implement admin-only access. Example: request.auth.uid == 'YOUR_ADMIN_UID'
+      allow update: if false; // TODO: Implement admin-only access.
+      allow delete: if false; // TODO: Implement admin-only access.
+    }
+
+    /**
+     * @description Secures the user feedback submission collection.
+     * @path /feedback/{feedbackId}
+     * @allow (create) Any user, signed in or not, submitting a new feedback form.
+     * @deny (get) Any user attempting to read feedback submitted by others.
+     * @principle Write-Only Dropbox: This collection allows anyone to submit data but denies all read, update, and delete access to protect submitter privacy.
+     */
+    match /feedback/{feedbackId} {
+      allow get: if false; // TODO: Allow admin read access to view feedback.
+      allow list: if false; // TODO: Allow admin list access.
+      allow create: if true;
+      allow update: if false; // Feedback is immutable by design for users.
+      allow delete: if false; // TODO: Allow admin delete access to manage feedback.
+    }
+  }
+}
