@@ -15,6 +15,7 @@ const navLinks = [
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/feedback", label: "Feedback" },
+  { href: "/admin/blog", label: "Admin" },
 ];
 
 export default function Header() {
